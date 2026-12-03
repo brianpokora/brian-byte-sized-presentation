@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Hi, I'm Brian</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A getting-to-know-me deck: music, football and one grumpy cat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: full-bleed colour-block slides in a "year wrapped" story format. Story progress segments on top, huge wide type, rounded inverse cards, pill buttons, sticker shapes. One committed look, not theme-switched. */
+:root {
+  --lime: #CFFF47;
+  --pink: #FF5FB7;
+  --purple: #6B2BFF;
+  --orange: #FF6A2B;
+  --blue: #2F5BFF;
+  --ink: #12101F;
+  --paper: #F7F3FF;
+  --font-display: 'Unbounded', 'Arial Black', Impact, sans-serif;
+  --font-body: 'Work Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  --gutter: clamp(16px, 5vw, 72px);
+  --radius: clamp(18px, 2.4vw, 30px);
+}
+html { height: 100%; box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--s-fg, var(--paper)); outline-offset: 3px; }
+
+/* ---------- story progress ---------- */
+.story {
+  flex: none;
+  display: flex;
+  gap: 5px;
+  background: var(--ink);
+  padding-block: .35rem 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.story button { flex: 1; min-width: 0; height: 22px; background: none; border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; }
+.story button::before { content: ""; display: block; width: 100%; height: 5px; border-radius: 99px; background: rgba(247,243,255,.3); transition: background .25s; }
+.story button.done::before, .story button[aria-current="true"]::before { background: var(--lime); }
+.story button:focus-visible { outline: 3px solid var(--lime); outline-offset: 1px; }
+
+/* ---------- deck ---------- */
+.deck {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.deck::-webkit-scrollbar { display: none; }
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--s-bg);
+  color: var(--s-fg);
+  position: relative;
+}
+.c-lime   { --s-bg: var(--lime);   --s-fg: var(--ink);   --s-mute: rgba(18,16,31,.8);   --s-line: rgba(18,16,31,.22);   --s-accent: var(--purple); --s-accent-ink: var(--paper); }
+.c-pink   { --s-bg: var(--pink);   --s-fg: var(--ink);   --s-mute: rgba(18,16,31,.82);  --s-line: rgba(18,16,31,.25);   --s-accent: var(--lime);   --s-accent-ink: var(--ink); }
+.c-purple { --s-bg: var(--purple); --s-fg: var(--paper); --s-mute: rgba(247,243,255,.85); --s-line: rgba(247,243,255,.3); --s-accent: var(--lime);   --s-accent-ink: var(--ink); }
+.c-orange { --s-bg: var(--orange); --s-fg: var(--ink);   --s-mute: rgba(18,16,31,.84);  --s-line: rgba(18,16,31,.28);   --s-accent: var(--lime);   --s-accent-ink: var(--ink); }
+.c-blue   { --s-bg: var(--blue);   --s-fg: var(--paper); --s-mute: rgba(247,243,255,.86); --s-line: rgba(247,243,255,.32); --s-accent: var(--pink);   --s-accent-ink: var(--ink); }
+.c-black  { --s-bg: var(--ink);    --s-fg: var(--paper); --s-mute: rgba(247,243,255,.82); --s-line: rgba(247,243,255,.28); --s-accent: var(--lime);   --s-accent-ink: var(--ink); }
+
+.inner {
+  min-height: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1rem, 3vh, 2rem);
+  padding-block: clamp(1.25rem, 4vh, 3rem);
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  position: relative;
+  z-index: 1;
+}
+
+/* entrance: everything is visible at rest; this only plays when a slide becomes current */
+@keyframes pop { from { opacity: 0; transform: translateY(46px) scale(.94); } }
+.slide.in .inner > *, .slide.in .split > * { animation: pop .7s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+.slide.in .inner > *:nth-child(2) { animation-delay: .08s; }
+.slide.in .inner > *:nth-child(3) { animation-delay: .16s; }
+.slide.in .inner > *:nth-child(4) { animation-delay: .24s; }
+.slide.in .inner > *:nth-child(5) { animation-delay: .32s; }
+.slide.in .inner > *:nth-child(6) { animation-delay: .4s; }
+.slide.in .split > *:nth-child(2) { animation-delay: .15s; }
+
+/* sticker shapes */
+.shape { position: absolute; pointer-events: none; z-index: 0; background: var(--c); }
+.shape.acc { --c: var(--s-accent); }
+.shape.fg { --c: var(--s-fg); }
+.circle { border-radius: 50%; }
+.ring { border-radius: 50%; background: none; border: clamp(14px, 3vw, 38px) solid var(--c); }
+.burst { aspect-ratio: 1; border-radius: 14%; transform: rotate(var(--r, 0deg)); }
+.burst::before { content: ""; position: absolute; inset: 0; background: var(--c); border-radius: 14%; transform: rotate(45deg); }
+.dim { opacity: .3; }
+
+/* ---------- type ---------- */
+.kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(.8rem, 1.2vw, 1rem);
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--s-fg);
+}
+.kicker::before { content: ""; display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--s-accent); margin-right: .6em; vertical-align: -.05em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 900; line-height: 1; text-wrap: balance; letter-spacing: -.03em; }
+h1 { font-size: clamp(3rem, 11vw, 9.5rem); line-height: .9; }
+h2 { font-size: clamp(1.9rem, 5.4vw, 4.4rem); line-height: 1.02; }
+h3 { font-size: clamp(1.05rem, 1.9vw, 1.55rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+p { margin: 0; }
+.lede { font-size: clamp(1.1rem, 1.9vw, 1.6rem); max-width: 34em; color: var(--s-mute); font-weight: 500; }
+.hl { background: var(--s-accent); color: var(--s-accent-ink); padding: .02em .22em; border-radius: .2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.mono { font-family: var(--font-mono); }
+.small { font-size: clamp(.95rem, 1.35vw, 1.15rem); color: var(--s-mute); }
+
+.btn {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: clamp(.9rem, 1.3vw, 1.1rem);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: var(--s-accent);
+  color: var(--s-accent-ink);
+  border: 0;
+  border-radius: 999px;
+  padding: .85em 1.6em;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.btn:hover { transform: scale(1.05) rotate(-1deg); }
+.btn:active { transform: scale(.97); }
+a.btn { display: inline-block; text-decoration: none; }
+
+/* inverse cards: the slide's text colour becomes the card, its background becomes the text */
+.card {
+  background: var(--s-fg);
+  color: var(--s-bg);
+  border-radius: var(--radius);
+  padding: clamp(1.1rem, 2.2vw, 1.8rem);
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  min-width: 0;
+}
+.card .small { color: inherit; opacity: .85; }
+.grid { display: grid; gap: clamp(.8rem, 1.6vw, 1.4rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+
+/* ---------- 1 title ---------- */
+.title-copy { display: flex; flex-direction: column; gap: 1.3rem; }
+.title-copy .lede { align-self: flex-start; background: var(--ink); color: var(--paper); padding: .7em 1.1em; border-radius: calc(var(--radius) - 8px); }
+.roles { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; list-style: none; }
+.roles li { font-family: var(--font-mono); font-weight: 500; font-size: clamp(.8rem, 1.3vw, 1.05rem); text-transform: uppercase; letter-spacing: .06em; border-radius: 999px; padding: .4em 1em; background: var(--paper); color: var(--ink); }
+.roles li:nth-child(2n) { background: var(--lime); }
+.roles li:nth-child(3n) { background: var(--pink); }
+.year-sticker { align-self: flex-start; font-family: var(--font-display); font-weight: 900; font-size: clamp(1rem, 2.2vw, 1.8rem); background: var(--orange); color: var(--ink); border-radius: 999px; padding: .3em .9em; transform: rotate(-4deg); }
+
+/* ---------- 2 chapters ---------- */
+.stops { display: grid; gap: clamp(.8rem, 1.6vw, 1.4rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); padding: 0; margin: 0; list-style: none; }
+.stop { text-align: left; background: var(--s-fg); color: var(--s-bg); border: 0; border-radius: var(--radius); padding: clamp(1.1rem, 2vw, 1.6rem); cursor: pointer; display: flex; flex-direction: column; gap: .5rem; width: 100%; height: 100%; min-width: 0; transition: transform .15s, background .15s, color .15s; }
+.stop:hover { transform: translateY(-4px) rotate(-.5deg); }
+.stop.static { cursor: default; }
+.stop-logo { margin-top: auto; align-self: flex-start; background: #fff; border-radius: 14px; border: 3px solid var(--s-bg); transform: rotate(-3deg); width: clamp(4.5rem, 14vh, 8rem); aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.stop-logo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.stop-logo.mark img { object-fit: contain; padding: .35rem; }
+.stop-pic { margin-top: auto; display: flex; align-items: center; gap: .7rem; }
+.stop-pic .stop-img { margin-top: 0; }
+.stop-cap { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.hero-photo { position: absolute; z-index: 1; right: clamp(2rem, 11vw, 12rem); top: 50%; width: min(32vw, 46vh); aspect-ratio: 1; margin: 0; transform: translateY(-50%) rotate(4deg); }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 6px solid var(--paper); box-shadow: 10px 10px 0 var(--ink); display: block; }
+.card-link { font-family: var(--font-mono); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; color: inherit; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; margin-top: auto; }
+.card-link:hover { text-decoration-thickness: 4px; }
+.stop-img { margin-top: auto; align-self: flex-start; height: clamp(4rem, 13vh, 7.5rem); aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; border: 3px solid var(--s-bg); display: block; transform: rotate(-3deg); }
+.duo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin: 1rem 0 0; padding: 0; }
+.duo figure { margin: 0; display: flex; flex-direction: column; gap: .3rem; }
+.duo img { width: 100%; aspect-ratio: 1 / 1; max-height: min(20vh, 9rem); object-fit: cover; border-radius: 14px; border: 3px solid var(--s-fg); display: block; }
+.duo figcaption { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; }
+.stop.static:hover { transform: none; }
+.stop .when { font-family: var(--font-mono); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+.stop .extra { display: none; font-size: clamp(.95rem, 1.35vw, 1.15rem); font-weight: 500; }
+.stop[aria-expanded="true"] { background: var(--s-accent); color: var(--s-accent-ink); }
+.stop[aria-expanded="true"] .extra { display: block; }
+
+/* ---------- 3 hats ---------- */
+.hat { text-align: left; cursor: pointer; background: var(--s-fg); color: var(--s-bg); border: 0; border-radius: var(--radius); padding: clamp(1.1rem, 2vw, 1.7rem); display: flex; flex-direction: column; gap: .5rem; min-width: 0; transition: transform .15s, background .15s, color .15s; }
+.hat .big { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.7rem, 3.8vw, 3rem); line-height: .98; letter-spacing: -.03em; }
+.hat .go { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.hat:hover { transform: translateY(-5px) rotate(-1deg); background: var(--s-accent); color: var(--s-accent-ink); }
+
+/* ---------- 4 vinyl ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.vinyl-wrap { display: flex; flex-direction: column; align-items: center; gap: .8rem; }
+.vinyl {
+  width: min(100%, 42vh, 420px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle at center, #0b0a16 0 2px, #26224a 2px 4px);
+  position: relative;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  animation: spin 7s linear infinite;
+  box-shadow: 0 0 0 5px var(--paper), 14px 14px 0 5px var(--lime);
+}
+.vinyl.paused { animation-play-state: paused; }
+.vinyl::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, transparent 0 20%, rgba(255,255,255,.22) 25%, transparent 30% 70%, rgba(255,255,255,.22) 75%, transparent 80%); }
+.vinyl::after { content: ""; position: absolute; inset: 33%; border-radius: 50%; background: var(--pink); background-image: radial-gradient(var(--ink) 0 6%, transparent 7%); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.date-sticker { display: inline-block; align-self: flex-start; font-family: var(--font-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; background: var(--lime); color: var(--ink); border-radius: 999px; padding: .55em 1.2em; transform: rotate(-2deg); }
+
+/* ---------- 5 past bands ---------- */
+.bands { display: grid; grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr); gap: 10px 14px; align-items: center; }
+.band-name { text-align: left; background: none; border: 0; padding: .3rem .1rem; cursor: pointer; font-weight: 700; font-size: clamp(.95rem, 1.4vw, 1.2rem); color: var(--s-fg); }
+.band-name[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.band-track { position: relative; height: clamp(2rem, 5vh, 2.8rem); background: var(--s-line); border-radius: 999px; }
+.band-bar { position: absolute; top: 0; bottom: 0; background: var(--s-fg); border: 0; border-radius: 999px; cursor: pointer; padding: 0; transition: background .15s, transform .15s; }
+.band-bar:hover { transform: scaleY(1.12); }
+.band-bar[aria-pressed="true"] { background: var(--s-accent); outline: 3px solid var(--s-fg); outline-offset: 2px; }
+.band-axis { position: relative; height: 1.4rem; }
+.band-axis span { position: absolute; top: 0; font-family: var(--font-mono); font-size: .75rem; color: var(--s-fg); border-left: 2px solid var(--s-line); padding-left: .3rem; line-height: 1.4rem; }
+.band-detail { flex-direction: row; align-items: center; gap: 1.2rem; }
+.band-text { display: flex; flex-direction: column; gap: .6rem; min-width: 0; flex: 1; }
+.band-photo { height: clamp(7rem, 22vh, 12rem); aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; flex: none; display: block; }
+.band-detail h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+.role-pill { align-self: flex-start; font-family: var(--font-mono); font-weight: 500; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; background: var(--s-bg); color: var(--s-fg); border-radius: 999px; padding: .3em .9em; }
+.band-detail .yrs { font-family: var(--font-mono); font-weight: 400; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+
+.tops { gap: 6px 14px; }
+.tops .band-track { height: clamp(1.5rem, 3.6vh, 2.1rem); }
+.band-bar { color: var(--s-bg); font-family: var(--font-mono); font-weight: 500; font-size: .9rem; display: flex; align-items: center; justify-content: flex-end; padding-right: .8rem; }
+.band-bar[aria-pressed="true"] { color: var(--s-accent-ink); }
+
+/* ---------- 5 top songs ---------- */
+.tabs { display: flex; gap: .5rem; flex-wrap: wrap; }
+.tab { font-family: var(--font-mono); font-weight: 500; letter-spacing: .06em; background: none; border: 2px solid currentColor; border-radius: 999px; padding: .35em 1.1em; cursor: pointer; font-size: clamp(.9rem, 1.3vw, 1.05rem); }
+.tab[aria-pressed="true"] { background: var(--s-bg); color: var(--s-fg); border-color: var(--s-bg); }
+.rank { list-style: none; margin: .4rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .55rem; }
+.rank li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .8rem; align-items: baseline; }
+.rank .n { font-family: var(--font-display); font-weight: 900; font-size: 1.1rem; }
+.rank .t { font-weight: 700; line-height: 1.2; }
+.rank .a { display: block; font-size: .9rem; opacity: .8; }
+.rank li:first-child .n { font-size: clamp(1.8rem, 3.4vw, 2.8rem); line-height: .9; }
+.rank li:first-child .t { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.1rem, 2.2vw, 1.8rem); letter-spacing: -.02em; line-height: 1.05; }
+.repeat { list-style: none; margin: .3rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+.repeat li { display: flex; flex-direction: column; gap: .05rem; border-top: 2px solid currentColor; padding-top: .5rem; }
+.repeat .t { font-weight: 700; line-height: 1.2; }
+.repeat .a { font-size: .9rem; opacity: .85; }
+.repeat .y { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+
+/* ---------- 7 nights ---------- */
+.bignum { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.6rem, 7vw, 5.6rem); line-height: .95; letter-spacing: -.04em; color: var(--s-accent); }
+.c-lime .card .bignum, .c-pink .card .bignum, .c-orange .card .bignum { color: var(--s-bg); }
+.faves .bignum { font-size: clamp(1.3rem, 2.2vw, 1.8rem); letter-spacing: -.02em; }
+
+/* ---------- 8 festivals ---------- */
+.fest-scroll { overflow-x: auto; padding-bottom: .4rem; }
+.fest { min-width: 860px; display: grid; grid-template-columns: minmax(8.5rem, 13rem) repeat(23, minmax(0, 1fr)); gap: 3px; align-items: center; }
+.fest .yr { font-family: var(--font-mono); font-size: .75rem; text-align: center; color: var(--s-mute); }
+.fest .name { text-align: left; background: none; border: 0; padding: .1rem .2rem; cursor: pointer; font-family: var(--font-body); font-weight: 700; font-size: clamp(.8rem, 1.1vw, 1rem); line-height: 1.15; color: var(--s-fg); }
+.fest .name:hover { text-decoration: underline; }
+.fest .cell { height: clamp(.75rem, 2vh, 1.4rem); background: var(--s-line); border-radius: 999px; }
+.fest .cell.on { background: var(--s-fg); }
+.fest .row-active.cell.on { background: var(--s-accent); }
+.fest .name.row-active { color: var(--s-accent); }
+.fest-caption { min-height: 3.2rem; display: flex; flex-direction: row; align-items: center; gap: 1.2rem; }
+.fest-text { display: flex; flex-direction: column; gap: .2rem; min-width: 0; flex: 1; }
+.fest-fig { margin: 0; display: flex; flex-direction: column; gap: .25rem; align-items: center; transform: rotate(-3deg); flex: none; }
+.fest-fig img { height: clamp(4.5rem, 14vh, 8rem); aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; border: 3px solid var(--s-fg); display: block; }
+.fest-fig figcaption { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; max-width: 9rem; text-align: center; }
+.fest-caption strong { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.2rem, 2.6vw, 2.1rem); line-height: 1.05; letter-spacing: -.03em; }
+
+/* ---------- 9 scoreboard ---------- */
+.stat { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.2rem, 5.6vw, 4.8rem); line-height: .95; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.track { position: relative; height: 16px; background: rgba(247,243,255,.25); border-radius: 99px; overflow: visible; margin-top: .6rem; }
+.c-pink .card .track { background: rgba(255,95,183,.3); }
+.fill { height: 100%; width: 98.2%; background: var(--s-bg); border-radius: 99px; }
+.slide.in .fill { animation: grow 1.4s cubic-bezier(.2,.8,.2,1); }
+@keyframes grow { from { width: 0; } to { width: 98.2%; } }
+.goal { position: absolute; right: 0; top: -8px; bottom: -8px; width: 4px; background: var(--s-bg); border-radius: 2px; }
+
+/* ---------- 10 home ---------- */
+.meter { height: 18px; border: 3px solid currentColor; border-radius: 999px; overflow: hidden; }
+.meter > span { display: block; height: 100%; width: 0; background: var(--s-accent); transition: width .25s; }
+.steps { display: flex; flex-direction: column; gap: 0; padding: 0; margin: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: .9rem 0; border-top: 3px solid var(--s-fg); font-weight: 500; }
+.steps li:last-child { border-bottom: 3px solid var(--s-fg); }
+.steps .when { font-family: var(--font-mono); font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; }
+
+/* ---------- 11 reveal ---------- */
+.reveal-box { display: flex; flex-direction: column; gap: 1rem; }
+.sticker { align-self: flex-start; background: var(--pink); color: var(--ink); border-radius: 999px; padding: .6em 1.2em; font-family: var(--font-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; transform: rotate(-2deg); }
+
+/* ---------- 12 close ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; margin: 0; list-style: none; }
+.chips li { font-family: var(--font-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; font-size: clamp(.85rem, 1.4vw, 1.1rem); border-radius: 999px; background: var(--s-fg); color: var(--s-bg); padding: .5em 1.1em; }
+.chips.links li, .chips li.link { padding: 0; }
+.chips.links a, .chips li.link a { display: block; color: inherit; text-decoration: none; padding: .5em 1.1em; border-radius: 999px; }
+.chips.links a:hover, .chips li.link a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.faves h3 a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.faves h3 a:hover { text-decoration-thickness: 4px; }
+.chips li:nth-child(2n) { background: var(--purple); color: var(--paper); }
+.chips li:nth-child(3n) { background: var(--pink); color: var(--ink); }
+.c-pink .chips li:nth-child(3n) { background: var(--lime); }
+
+/* ---------- photos ---------- */
+.stack { position: relative; width: min(100%, 40vh, 360px); aspect-ratio: 1 / 1.12; cursor: pointer; margin-inline: auto; }
+.stack figure { position: absolute; inset: 0; margin: 0; background: var(--paper); color: var(--ink); padding: 10px 10px 0; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.4); transition: transform .35s cubic-bezier(.2, 1.2, .4, 1); }
+.stack img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 3px; }
+.stack figcaption, .polaroid figcaption { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; padding: .6rem .2rem .7rem; }
+.polaroid { margin: 0; background: var(--paper); color: var(--ink); padding: 10px 10px 0; border-radius: 6px; box-shadow: 8px 8px 0 var(--s-accent); transform: rotate(2deg); justify-self: center; width: min(100%, 19rem); }
+.polaroid img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; }
+.split.split-photo { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.card-img { width: 100%; aspect-ratio: 1 / 1; max-height: min(38vh, 17rem); object-fit: cover; border-radius: calc(var(--radius) - 10px); display: block; }
+.card-img.wide { aspect-ratio: 4 / 3; }
+#ellisPic { transition: opacity .15s; }
+
+/* ---------- controls ---------- */
+.bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: .6rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.counter { font-family: var(--font-mono); font-size: .95rem; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+.ctrls { display: flex; gap: .4rem; }
+.ctrls button { min-width: 2.6rem; height: 2.4rem; background: none; border: 2px solid var(--paper); border-radius: 999px; color: var(--paper); font-family: var(--font-mono); cursor: pointer; padding: 0 .9rem; }
+.ctrls button:hover { background: var(--paper); color: var(--ink); }
+.ctrls button[aria-pressed="true"] { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+.ctrls button:focus-visible { outline: 3px solid var(--lime); }
+
+
+@media (min-width: 761px) {
+  .stops { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stop h3 { font-size: clamp(1rem, 1.6vw, 1.4rem); overflow-wrap: anywhere; }
+}
+@media (max-width: 760px) {
+  .hero-photo { right: 5vw; top: auto; bottom: 12vh; width: 36vw; transform: rotate(4deg); }
+  .split, .split.split-photo { grid-template-columns: minmax(0, 1fr); }
+  .shape { opacity: .22; }
+  .steps li { grid-template-columns: 5rem minmax(0, 1fr); }
+  .band-detail { flex-direction: column-reverse; align-items: stretch; }
+  .band-photo { width: 100%; height: auto; aspect-ratio: 16 / 10; }
+  .counter { font-size: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck { scroll-behavior: auto; }
+  .vinyl { animation: none; }
+  .slide.in .inner > *, .slide.in .split > *, .slide.in .fill { animation: none; }
+  .btn, .stop, .hat, .band-bar, .story button::before, .stack figure { transition: none; }
+}
+</style>
+</head>
+<body>
+
+
+<nav class="story" id="story" aria-label="Slides"></nav>
+
+<main class="deck" id="deck" aria-label="Presentation slides">
+
+  <!-- 0 -->
+  <section class="slide c-purple" id="s1" aria-label="Slide 1 of 13">
+    <div class="shape acc circle" style="width:min(58vw,74vh);aspect-ratio:1;right:-10vw;top:50%;transform:translateY(-50%)" aria-hidden="true"></div>
+    <div class="shape fg ring" style="width:min(30vw,38vh);aspect-ratio:1;right:22vw;bottom:-8vh" aria-hidden="true"></div>
+    <div class="shape burst" style="--c:var(--pink);--r:12deg;width:min(14vw,18vh);right:8vw;top:9vh" aria-hidden="true"></div>
+    <figure class="hero-photo"><img src="img/brian.jpg" alt="Me in orange sunglasses and a green cap, standing under paper lanterns" style="object-position:50% 40%"></figure>
+    <div class="inner">
+      <div class="title-copy">
+        <span class="year-sticker">2026</span>
+        <h1>Brian<br>Wrapped.</h1>
+        <ul class="roles">
+          <li>Data engineer</li><li>DJ</li><li>Producer</li><li>Musician</li><li>Cat dad</li>
+        </ul>
+        <p class="lede">Mostly music, football and one grumpy cat. Press the right arrow to start.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="slide c-orange" id="s2" aria-label="Slide 2 of 13">
+    <div class="shape fg circle dim" style="width:min(20vw,26vh);aspect-ratio:1;left:-6vw;bottom:-8vh" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="kicker">Home</p>
+      <h2>One cat, <span class="hl">one Katrina.</span></h2>
+      <div class="split">
+        <div class="card">
+          <h3>Ellis</h3>
+          <p>A rescue cat. Cute, grumpy, and a menace.</p>
+          <img class="card-img wide" id="ellisPic" src="img/ellis-sleep.jpg" alt="Ellis the cat asleep on a sunny windowsill" style="object-position:50% 80%"><p class="small" id="ellisCap">Ellis, asleep on the windowsill.</p>
+          <div class="meter" aria-hidden="true"><span id="meterFill"></span></div>
+          <p class="mono" id="ellisState" aria-live="polite">Status: sleeping.</p>
+          <button class="btn" id="pet">Pet Ellis</button>
+        </div>
+        <div>
+          <h3 style="margin-bottom:.8rem">Me and Katrina</h3>
+          <ul class="steps">
+            <li><span class="when">Dec 2023</span><span>We met on a random weekend I spent in Bristol with a friend.</span></li>
+            <li><span class="when">Until Oct 2026</span><span>We split our time between Bristol and Edinburgh.</span></li>
+            <li><span class="when">Now</span><span>Properly based in Edinburgh, with plenty of time in Bristol with our friends.</span></li>
+          </ul>
+          <div class="duo">
+            <figure><img src="img/greenman-drive.jpg" alt="Me and Katrina smiling in a car on the way to Green Man 2024" style="object-position:50% 40%"><figcaption>To Green Man, 2024</figcaption></figure>
+            <figure><img src="img/barcelona-tube.jpg" alt="Me and Katrina on the Barcelona metro, holding a can" style="object-position:50% 40%"><figcaption>Barcelona</figcaption></figure>
+            <figure><img src="img/barcelona-market.jpg" alt="Katrina with a smoothie at a fruit stall in a Barcelona market" style="object-position:50% 45%"><figcaption>Barcelona market</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide c-lime" id="s3" aria-label="Slide 3 of 13">
+    <div class="shape acc burst dim" style="--r:8deg;width:min(18vw,24vh);right:-3vw;top:4vh" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="kicker">My chapters · a selected history</p>
+      <h2>Rocks, radio, streaming, <span class="hl">data.</span></h2>
+      <ul class="stops">
+        <li><div class="stop static">
+          <span class="when">Where it started</span>
+          <h3>Glenrothes</h3>
+          <span>Where I grew up</span>
+          <img class="stop-img" src="img/me-younger.jpg" alt="Me as a smiling kid in a colourful jumper" style="object-position:50% 35%">
+        </div></li>
+        <li><button class="stop" aria-expanded="false">
+          <span class="when">Chapter 1</span>
+          <h3>Edinburgh University</h3>
+          <span>Environmental Geoscience</span>
+          <span class="extra">I was also involved in student radio. I still help out with radio shows now.</span>
+          <span class="stop-logo mark"><img src="img/edinburgh-uni.png" alt="University of Edinburgh crest"></span>
+        </button></li>
+        <li><button class="stop" aria-expanded="false">
+          <span class="when">Chapter 2</span>
+          <h3>Omnifone</h3>
+          <span>A music streaming service</span>
+          <span class="extra">The closest I've come to working in a record store: I heard everything before anyone.</span>
+          <img class="stop-img" src="img/omnifone.jpg" alt="Neil Young holding a yellow Pono music player" style="object-position:45% 30%">
+        </button></li>
+        <li><button class="stop" aria-expanded="false">
+          <span class="when">Chapter 3</span>
+          <h3>Wood Mackenzie</h3>
+          <span>Data engineering on oil and gas data</span>
+          <span class="extra">Geoscience and data finally met.</span>
+          <span class="stop-logo"><img src="img/woodmac.jpg" alt="Wood Mackenzie logo"></span>
+        </button></li>
+        <li><button class="stop" aria-expanded="false">
+          <span class="when">Chapter 4 · 2020 to now</span>
+          <h3>FanDuel</h3>
+          <span>Data Engineer</span>
+          <span class="extra">The current day job. You all know about this one.</span>
+          <span class="stop-logo mark"><img src="img/fanduel.svg" alt="FanDuel logo"></span>
+        </button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide c-pink" id="s4" aria-label="Slide 4 of 13">
+    <div class="shape fg ring dim" style="width:min(26vw,34vh);aspect-ratio:1;right:-6vw;top:-8vh" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="kicker">My top interest</p>
+      <h2>Music. <span class="hl">Obviously.</span></h2>
+      <div class="grid">
+        <button class="hat" data-goto="7"><span class="go">DJ</span><span class="big">BPK</span><span>Sets, festivals and monthly mixes.</span></button>
+        <button class="hat" data-goto="5"><span class="go">Band</span><span class="big">Both Hands</span><span>Debut album out this year, after three bands before.</span></button>
+        <button class="hat" data-goto="8"><span class="go">Promoter</span><span class="big">Nights</span><span>Other Other Music and Supper Club.</span></button>
+      </div>
+      <p class="kicker">I like all sorts</p>
+      <ul class="chips">
+        <li class="link"><a href="https://open.spotify.com/track/1NHd4UVxT5d5EGYzlDq17T" target="_blank" rel="noopener noreferrer">Nu-disco &nearr;</a></li><li class="link"><a href="https://open.spotify.com/track/409z4jUHpq7eIkg3N3FzZh" target="_blank" rel="noopener noreferrer">IDM &nearr;</a></li><li class="link"><a href="https://open.spotify.com/track/6W3KgMPghnxvOk9ROfezYo" target="_blank" rel="noopener noreferrer">Techno &nearr;</a></li><li class="link"><a href="https://open.spotify.com/track/0XMpYsWmc3s0ajUP3rij75" target="_blank" rel="noopener noreferrer">Indie &nearr;</a></li><li class="link"><a href="https://open.spotify.com/playlist/0BNsUCoZGwl5VcE8VVO68Z" target="_blank" rel="noopener noreferrer">And more &nearr;</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide c-purple" id="s5" aria-label="Slide 5 of 13">
+    <div class="shape acc ring dim" style="width:min(26vw,34vh);aspect-ratio:1;right:-6vw;top:-8vh" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="kicker">A few favourites</p>
+      <h2>Four years, <span class="hl">four number ones.</span></h2>
+      <div class="grid faves" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))">
+        <div class="card"><span class="bignum">2023</span><h3><a href="https://open.spotify.com/track/14gYIWhaZ3kKQiwr7kI4JQ" target="_blank" rel="noopener noreferrer">Is U &nearr;</a></h3><p>Overmono</p></div>
+        <div class="card"><span class="bignum">2024</span><h3><a href="https://open.spotify.com/track/1osOQXNTHtmz2oLzPwPQB6" target="_blank" rel="noopener noreferrer">Gorgeous Stuff &nearr;</a></h3><p>Loukeman</p></div>
+        <div class="card"><span class="bignum">2025</span><h3><a href="https://open.spotify.com/track/3zTqj90l1JdCzBBhxk5Z7U" target="_blank" rel="noopener noreferrer">The Jamie Oliver Petrol Station &nearr;</a></h3><p>CMAT</p></div>
+        <div class="card"><span class="bignum">2026</span><h3><a href="https://open.spotify.com/track/2LLLBCUedFQyAuYVpAIrIU" target="_blank" rel="noopener noreferrer">The Most Dear and The Future &nearr;</a></h3><p>ear</p></div>
+      </div>
+      <p class="kicker">Artists on repeat</p>
+      <ul class="chips links">
+        <li><a href="https://open.spotify.com/artist/3bABCGLkFvjnNIKHvPVHDG" target="_blank" rel="noopener noreferrer">ear</a></li><li><a href="https://open.spotify.com/artist/4O0acxqHYUQGGMqOICiSeI" target="_blank" rel="noopener noreferrer">Gelli Haha</a></li><li><a href="https://open.spotify.com/artist/4TZieE5978SbTInJswaay2" target="_blank" rel="noopener noreferrer">Grace Ives</a></li><li><a href="https://open.spotify.com/artist/01PnN11ovfen6xUOHfNpn3" target="_blank" rel="noopener noreferrer">Overmono</a></li><li><a href="https://open.spotify.com/artist/3VBNIRx1LxVdRqOiPgkLwv" target="_blank" rel="noopener noreferrer">CMAT</a></li><li><a href="https://open.spotify.com/artist/1f8PlfSHEW6fHnILSzm8dI" target="_blank" rel="noopener noreferrer">Smerz</a></li><li><a href="https://open.spotify.com/artist/066X20Nz7iquqkkCW6Jxy6" target="_blank" rel="noopener noreferrer">LCD Soundsystem</a></li>
+      </ul>
+      <p class="small">My most-played song each year. LCD Soundsystem is basically my favourite band. I've seen them about 10 times.</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide c-black" id="s6" aria-label="Slide 6 of 13">
+    <div class="shape burst" style="--c:var(--purple);--r:-10deg;width:min(20vw,26vh);left:-4vw;bottom:-4vh" aria-hidden="true"></div>
+    <div class="inner">
+      <div class="split">
+        <div style="display:flex;flex-direction:column;gap:1.2rem">
+          <p class="kicker">My top release</p>
+          <h2>Both <span class="hl">Hands.</span></h2>
+          <span class="date-sticker">Debut album · September 2026</span>
+          <p class="lede">Me and my pal Hailey Beavis. We started on our debut album, <em>Be Like A Mountain In A Moonlit Way</em>, in 2023. It came out this September. I play electronics, and we play gigs too.</p>
+          <a class="btn" href="https://li.sten.to/bothhands-blamiamw" target="_blank" rel="noopener noreferrer">Listen to the album &nearr;</a>
+          <a class="card-link" style="margin-top:0;align-self:flex-start" href="https://open.spotify.com/playlist/4NI82NZm8ZiIGGlMptxqsn" target="_blank" rel="noopener noreferrer">Or all my releases on Spotify &nearr;</a>
+        </div>
+        <div class="vinyl-wrap">
+          <div class="stack" data-stack tabindex="0" role="button" aria-label="Both Hands photos. Click for the next photo.">
+            <figure><img src="img/both-hands.jpg" alt="Both Hands: one person sitting in an apple orchard, another lying on the grass" style="object-position:50% 45%"><figcaption>Both Hands</figcaption></figure>
+            <figure><img src="img/vinyl.jpg" alt="The Both Hands album on vinyl, propped on a keyboard shelf" style="object-position:50% 70%"><figcaption>The album, on vinyl</figcaption></figure>
+            <figure><img src="img/launch2.jpg" alt="Playing electronics at the album launch" style="object-position:36% 50%"><figcaption>Album launch</figcaption></figure>
+            <figure><img src="img/howlinfling.jpg" alt="Both Hands playing at Howlin' Fling on the Isle Of Eigg" style="object-position:50% 40%"><figcaption>Howlin' Fling, Isle Of Eigg</figcaption></figure>
+            <figure><img src="img/launch1.jpg" alt="The singer on stage at the album launch, with electronics behind" style="object-position:34% 50%"><figcaption>Album launch</figcaption></figure>
+          </div>
+          <p class="small">Click the photos to flip through.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide c-orange" id="s7" aria-label="Slide 7 of 13">
+    <div class="shape fg circle dim" style="width:min(22vw,28vh);aspect-ratio:1;right:-5vw;top:-6vh" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="kicker">My back catalogue</p>
+      <h2>Three bands <span class="hl">before Both Hands.</span></h2>
+      <div class="bands" id="bands" role="group" aria-label="Band timeline, 2010 to now"></div>
+      <div class="card band-detail" id="bandDetail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide c-blue" id="s8" aria-label="Slide 8 of 13">
+    <div class="shape acc burst dim" style="--r:20deg;width:min(18vw,24vh);right:-3vw;top:3vh" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="kicker">How I find new music</p>
+      <h2>I DJ and make music as <span class="hl">BPK.</span></h2>
+      <div class="split split-photo">
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))">
+        <div class="card"><h3>Monthly mixes</h3><p>Favourites and new finds, recorded to keep improving at DJing.</p><a class="card-link" href="https://www.mixcloud.com/brianpokora/" target="_blank" rel="noopener noreferrer">Listen on Mixcloud &nearr;</a></div>
+        <div class="card"><h3>Solo music</h3><p>I also make music on my own and release it as BPK.</p><a class="card-link" href="https://brianpokora.bandcamp.com/" target="_blank" rel="noopener noreferrer">Hear it on Bandcamp &nearr;</a></div>
+        <div class="card"><h3>EHFM</h3><p>I go in and help other people produce their radio shows on Edinburgh's station.</p></div>
+        <div class="card"><h3>Always digging</h3><p>Record shops, Bandcamp and SoundCloud, looking for something new.</p></div>
+      </div>
+      <div class="vinyl-wrap">
+        <div class="stack" data-stack tabindex="0" role="button" aria-label="Local soft drink photos. Click for the next photo.">
+          <figure><img src="img/softdrinks.jpg" alt="A record shop tote bag and a bottle of German lemonade on a grassy field at sunset" style="object-position:50% 75%"><figcaption>Can't help but try the local soft drinks</figcaption></figure>
+          <figure><img src="img/clubmate.jpg" alt="A bottle of Club-Mate beside a laptop and a mixer with a handwritten Both Hands card" style="object-position:50% 30%"><figcaption>Club-Mate, Eigg, Howlin' Fling</figcaption></figure>
+          <figure><img src="img/jolaol.jpg" alt="A can of Icelandic Jolaol og Appelsin held in front of a DJ player" style="object-position:50% 55%"><figcaption>Icelandic Jólaöl og Appelsín</figcaption></figure>
+          <figure><img src="img/sanpellegrino.jpg" alt="A can of San Pellegrino Chino next to arancini on a cafe table in Turin" style="object-position:40% 50%"><figcaption>San Pellegrino Chinò, Turin</figcaption></figure>
+        </div>
+        <p class="small">Click the photos to flip through.</p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide c-lime" id="s9" aria-label="Slide 9 of 13">
+    <div class="shape acc ring dim" style="width:min(24vw,32vh);aspect-ratio:1;right:-5vw;bottom:-8vh" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="kicker">Nights I put on</p>
+      <h2>Finding bands <span class="hl">first.</span></h2>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))">
+        <div class="card">
+          <span class="bignum">5 years</span>
+          <h3>Other Other Music</h3>
+          <p>We book bands and put them on at venues in Edinburgh. We've built a bit of a reputation for finding new talent in the city.</p>
+          <img class="card-img" src="img/otheromusic.jpg" alt="Other Other Music poster for the first night at Voodoo Rooms: mlha, El Ghoul and more" style="object-position:50% 62%"><p class="small">Night one, Voodoo Rooms.</p>
+        </div>
+        <div class="card">
+          <span class="bignum">4 friends</span>
+          <h3>Supper Club</h3>
+          <p>Me, Tallah, Malcolm and Peter. We DJ on vinyl and put bands on.</p>
+          <img class="card-img" src="img/supperclub.jpg" alt="Supper Club crew in a lift, carrying turntables" style="object-position:50% 55%"><p class="small">Supper Club, in the lift.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide c-purple" id="s10" aria-label="Slide 10 of 13">
+    <div class="shape acc burst dim" style="--r:-6deg;width:min(16vw,20vh);right:-2vw;top:2vh" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="kicker">My festival wrapped · click a name</p>
+      <h2><span class="hl" id="festTotal">18 festivals, 50 times.</span></h2>
+      <div class="fest-scroll"><div class="fest" id="fest" role="group" aria-label="Festival years"></div></div>
+      <div class="fest-caption" id="festCaption" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide c-pink" id="s11" aria-label="Slide 11 of 13">
+    <div class="shape fg burst dim" style="--r:14deg;width:min(18vw,24vh);right:-3vw;top:3vh" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="kicker">My 2026 so far</p>
+      <h2>Four things <span class="hl">that worked.</span></h2>
+      <div class="grid four">
+        <div class="card">
+          <h3>First organised 10k</h3>
+          <span class="stat" id="time">58:56</span>
+          <div class="track"><div class="fill"></div><div class="goal"></div></div>
+          <p class="small">Goal: under an hour. Done with 1:04 to spare.</p>
+          <img class="card-img" src="img/10k.jpg" alt="A group of friends in a row wearing finisher medals and race bibs after the 10k" style="object-position:50% 40%">
+        </div>
+        <div class="card">
+          <h3>OMGFC (One More Goal FC)</h3>
+          <span class="stat">Won</span>
+          <p class="small">Won our Saturday 5-a-side league. I've played in it since 2014. I support Raith Rovers too.</p>
+          <img class="card-img" src="img/trophy.jpg" alt="Holding the 5-a-side league trophy" style="object-position:50% 25%">
+        </div>
+        <div class="card">
+          <h3>Both Hands</h3>
+          <span class="stat">Out</span>
+          <p class="small">Our debut album, Be Like A Mountain In A Moonlit Way, came out in September, after working on it since 2023.</p>
+          <img class="card-img" src="img/bothhands-album.jpg" alt="The Both Hands album artwork on vinyl and CD">
+        </div>
+        <div class="card">
+          <h3>Chess</h3>
+          <span class="stat">~800</span>
+          <p class="small">My rating is up a little this year. It's around 800 on bullet, blitz and rapid, and about 1000 on daily.</p>
+          <img class="card-img" src="img/chess.jpg" alt="A chess position with white to play: a queen's pawn opening with both sides' knights and bishops developed">
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 11 -->
+  <section class="slide c-black" id="s12" aria-label="Slide 12 of 13">
+    <div class="shape acc circle dim" style="width:min(28vw,36vh);aspect-ratio:1;right:-8vw;bottom:-10vh" aria-hidden="true"></div>
+    <div class="shape burst" style="--c:var(--pink);--r:9deg;width:min(12vw,16vh);right:12vw;top:8vh" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="kicker">My most unexpected moment</p>
+      <h2>Ross Noble once <span class="hl">tracked me down</span> at my house.</h2>
+      <button class="btn" id="reveal" aria-expanded="false" aria-controls="revealBox">Why?</button>
+      <div class="reveal-box" id="revealBox" hidden>
+        <p class="lede" style="color:var(--paper)">Around 2014. It was for a TV show about tracking down Brians, and someone nominated me via Twitter. It might still get repeated on Dave.</p>
+        <span class="sticker">I was very stressed. No judgement please.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide c-lime" id="s13" aria-label="Slide 13 of 13">
+    <div class="shape acc circle" style="width:min(40vw,52vh);aspect-ratio:1;right:-10vw;bottom:-14vh;opacity:.9" aria-hidden="true"></div>
+    <div class="shape fg ring dim" style="width:min(18vw,24vh);aspect-ratio:1;right:26vw;top:-6vh" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="kicker">That was my Wrapped</p>
+      <h1>Thank <span class="hl">you.</span></h1>
+      <p class="lede">Tell me what you're listening to. I'm always after something new.</p>
+      <p class="kicker" style="margin-top:.4rem">Ask me about</p>
+      <ul class="chips">
+        <li>Record shops</li><li>Festivals</li><li>Five-a-side</li><li>Raith Rovers</li><li>Chess</li><li>Ellis</li><li>Both Hands</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<nav class="bar" aria-label="Slide controls">
+  <span class="counter" id="counter">01 / 13</span>
+  <div class="ctrls">
+    <button id="btnFull" title="Full screen (F)">Full</button>
+    <button id="prev" aria-label="Previous slide">&larr;</button>
+    <button id="next" aria-label="Next slide">&rarr;</button>
+  </div>
+</nav>
+
+<script>
+(function () {
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+  var total = slides.length;
+  var current = 0;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var counter = document.getElementById('counter');
+  var storyEl = document.getElementById('story');
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ---------- navigation ---------- */
+  var storyBtns = slides.map(function (s, i) {
+    var b = document.createElement('button');
+    b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+    b.addEventListener('click', function () { go(i); });
+    storyEl.appendChild(b);
+    return b;
+  });
+
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    deck.scrollTo({ left: slides[i].offsetLeft, behavior: reduced ? 'auto' : 'smooth' });
+  }
+
+  function onChange(i) {
+    current = i;
+    counter.textContent = pad(i + 1) + ' / ' + total;
+    storyBtns.forEach(function (b, k) {
+      b.setAttribute('aria-current', k === i ? 'true' : 'false');
+      b.classList.toggle('done', k < i);
+    });
+    slides.forEach(function (s) { s.classList.remove('in'); });
+    void slides[i].offsetWidth;
+    slides[i].classList.add('in');
+    try { history.replaceState(null, '', '#slide-' + (i + 1)); } catch (e) {}
+    if (i === 10) countUp();
+  }
+
+  var ticking = false;
+  deck.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var i = Math.round(deck.scrollLeft / deck.clientWidth);
+      if (i !== current && i >= 0 && i < total) onChange(i);
+    });
+  });
+  window.addEventListener('resize', function () {
+    deck.scrollTo({ left: slides[current].offsetLeft, behavior: 'auto' });
+  });
+
+  document.getElementById('prev').addEventListener('click', function () { go(current - 1); });
+  document.getElementById('next').addEventListener('click', function () { go(current + 1); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function (el) {
+    el.addEventListener('click', function () { go(parseInt(el.getAttribute('data-goto'), 10)); });
+  });
+
+  function toggleFull() {
+    try {
+      if (document.fullscreenElement) { document.exitFullscreen(); }
+      else if (document.documentElement.requestFullscreen) {
+        var r = document.documentElement.requestFullscreen();
+        if (r && r.catch) r.catch(function () {});
+      }
+    } catch (e) {}
+  }
+  document.getElementById('btnFull').addEventListener('click', toggleFull);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    var onControl = t && (t.tagName === 'BUTTON' || t.tagName === 'A' || t.tagName === 'INPUT');
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': e.preventDefault(); go(current + 1); break;
+      case 'ArrowLeft': case 'PageUp': e.preventDefault(); go(current - 1); break;
+      case 'Home': e.preventDefault(); go(0); break;
+      case 'End': e.preventDefault(); go(total - 1); break;
+      case ' ': if (!onControl) { e.preventDefault(); go(current + (e.shiftKey ? -1 : 1)); } break;
+      case 'f': case 'F': toggleFull(); break;
+    }
+  });
+
+  window.addEventListener('hashchange', function () {
+    var m = /^#slide-(\d+)$/.exec(location.hash);
+    if (m) go(parseInt(m[1], 10) - 1);
+  });
+
+  /* ---------- 2: chapters ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.stop'), function (b) {
+    b.addEventListener('click', function () {
+      b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+    });
+  });
+
+  /* ---------- 6: photo stacks ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-stack]'), function (stack) {
+    var rots = [-3, 5, -6, 7];
+    var figs = Array.prototype.slice.call(stack.children);
+    function layout() {
+      figs.forEach(function (f, i) {
+        f.style.zIndex = String(figs.length - i);
+        f.style.transform = 'rotate(' + rots[i % rots.length] + 'deg) translate(' + (i * 8) + 'px,' + (i * -5) + 'px)';
+      });
+    }
+    function flip() { figs.push(figs.shift()); layout(); }
+    stack.addEventListener('click', flip);
+    stack.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); flip(); }
+    });
+    layout();
+  });
+
+  /* ---------- 5: past bands ---------- */
+  var bandData = [
+    { name: 'Trapped Mice', song: 'When I Sleep', yt: 'https://www.youtube.com/watch?v=3D3z5VX_1Zk', img: 'img/trapped-mice.jpg', pos: '50% 50%', alt: 'Trapped Mice sitting together under a wooden frame in a garden', from: 2010, to: 2015, yrs: '2010 to 2015', role: 'bass', text: 'Good pals who moved to Berlin, where I visit regularly. We released 2 EPs and 2 albums. A third EP is sitting on my hard drive for a possible reunion if Ian ever comes back to Scotland.' },
+    { name: 'Future Get Down', song: 'Here Come the Wreckers', yt: 'https://www.youtube.com/watch?v=kI8fk77L4HA', img: 'img/future-get-down.jpg', pos: '50% 75%', alt: 'Future Get Down in white beekeeping suits outside a building', from: 2016, to: 2024, yrs: '2016 to 2024', role: 'guitar and electronics', text: 'Not officially over, and there could be more shows next year. We released the album Here We Go, Wonder in 2021.' },
+    { name: 'Slim Wrist', song: 'Tectonic', yt: 'https://www.youtube.com/watch?v=P1Vo5scA5hk', img: 'img/slim-wrist.jpg', pos: '50% 60%', alt: 'Slim Wrist: two people looking off to the side', from: 2016, to: 2022, yrs: '2016 to 2022', role: 'electronics', text: 'Similar to Both Hands, with my pal Fern, who had to give it up. We released the album Closer For Comforting in 2022.' },
+    { name: 'Both Hands', song: 'Ladder', yt: 'https://www.youtube.com/watch?v=AU6e1NykQRo', img: 'img/both-hands.jpg', pos: '50% 45%', alt: 'Both Hands: one person sitting in an apple orchard, another lying on the grass', from: 2023, to: 2026, yrs: '2023 to now', role: 'electronics', now: true, text: 'The current band, with my pal Hailey Beavis. Our debut album, Be Like A Mountain In A Moonlit Way, came out in September 2026.' }
+  ];
+  var bandsEl = document.getElementById('bands');
+  var bandDetail = document.getElementById('bandDetail');
+  var bandBtns = [];
+  var axisMin = 2010, axisMax = 2027;
+  function pct(yr) { return ((yr - axisMin) / (axisMax - axisMin)) * 100; }
+  bandData.forEach(function (b, idx) {
+    var nameBtn = document.createElement('button');
+    nameBtn.className = 'band-name';
+    nameBtn.textContent = b.name;
+    var track = document.createElement('div');
+    track.className = 'band-track';
+    var bar = document.createElement('button');
+    bar.className = 'band-bar';
+    bar.style.left = pct(b.from) + '%';
+    bar.style.width = (pct(b.to + 1) - pct(b.from)) + '%';
+    bar.setAttribute('aria-label', b.name + ', ' + b.yrs);
+    track.appendChild(bar);
+    bandsEl.appendChild(nameBtn);
+    bandsEl.appendChild(track);
+    bandBtns.push([nameBtn, bar]);
+    nameBtn.addEventListener('click', function () { selectBand(idx); });
+    bar.addEventListener('click', function () { selectBand(idx); });
+  });
+  bandsEl.appendChild(document.createElement('span'));
+  var axis = document.createElement('div');
+  axis.className = 'band-axis';
+  [2010, 2015, 2020, 2025].forEach(function (yr) {
+    var t = document.createElement('span');
+    t.style.left = pct(yr) + '%';
+    t.textContent = yr;
+    axis.appendChild(t);
+  });
+  bandsEl.appendChild(axis);
+  function selectBand(idx) {
+    bandBtns.forEach(function (pair, k) {
+      pair[0].setAttribute('aria-pressed', k === idx ? 'true' : 'false');
+      pair[1].setAttribute('aria-pressed', k === idx ? 'true' : 'false');
+    });
+    var b = bandData[idx];
+    bandDetail.innerHTML = '';
+    var h = document.createElement('h3');
+    var n = document.createElement('span');
+    n.textContent = b.name;
+    var y = document.createElement('span');
+    y.className = 'yrs';
+    y.textContent = b.yrs;
+    h.appendChild(n);
+    h.appendChild(y);
+    var p = document.createElement('p');
+    p.textContent = b.text;
+    var r = document.createElement('span');
+    r.className = 'role-pill';
+    r.textContent = (b.now ? 'I play ' : 'I played ') + b.role;
+    var box = document.createElement('div');
+    box.className = 'band-text';
+    box.appendChild(h);
+    box.appendChild(r);
+    box.appendChild(p);
+    if (b.yt) {
+      var a = document.createElement('a');
+      a.className = 'btn';
+      a.href = b.yt;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = 'Watch: ' + b.song + ' \u2197';
+      box.appendChild(a);
+    }
+    bandDetail.appendChild(box);
+    if (b.img) {
+      var im = document.createElement('img');
+      im.className = 'band-photo';
+      im.src = b.img;
+      im.alt = b.alt;
+      im.style.objectPosition = b.pos;
+      bandDetail.appendChild(im);
+    }
+  }
+  selectBand(0);
+
+  /* ---------- 8: festivals ---------- */
+  var years = [];
+  for (var y = 2004; y <= 2026; y++) years.push(y);
+  var range = function (a, b) { var r = []; for (var i = a; i <= b; i++) r.push(i); return r; };
+  var fests = [
+    { name: 'Primavera Sound', flag: '🇪🇸', years: range(2013, 2019).concat(range(2022, 2026)), note: 'My number one. I go with friends, every year since I could afford it after my first proper job.' },
+    { name: 'Kelburn', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', years: [2014, 2018, 2022, 2023, 2025, 2026], note: 'A lovely festival in the woods on the west coast. I\'ve played most years I\'ve been. Best when it doesn\'t rain.' },
+    { name: 'T in the Park', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', years: [2004, 2005, 2006, 2008, 2013], note: 'Scotland\'s biggest festival until 2013. I saw Rage Against The Machine, Muse and Amy Winehouse there.' },
+    { name: 'Green Man', flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿', years: [2023, 2024, 2025, 2026], note: 'My favourite festival, in the Brecon Beacons, and we always have a lovely group there.' },
+    { name: 'End Of The Road', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', years: [2022, 2023, 2025, 2026], note: 'Another lovely festival down south, with lots of woods to explore. The first festival to make me think camping so far from home was worth the trip and the hassle.' },
+    { name: 'Simple Things', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', years: [2024, 2025, 2026], note: 'A day festival in Bristol that always has the best new music going.' },
+    { name: 'Howlin\' Fling', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', years: [2011, 2012, 2023], note: 'A small festival on the Isle Of Eigg, run by Lost Map Records, who also ran Home Game and Eye Of The Dug. Both Hands played on the island in 2023.' },
+    { name: 'Doune The Rabbit Hole', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', years: [2019, 2022], note: 'A great weekend near Stirling that I\'ve been lucky enough to play a few times.' },
+    { name: 'Saccade', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', years: [2025, 2026], note: 'The most niche music from in and around Bristol. Much chin stroking, but a lovely time. Purelink were amazing this year.' },
+    { name: 'Wide Awake', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', years: [2022, 2023], note: 'A nice day festival in Brockwell Park, London, with solid lineups. PVA in 2022, then Osees and Caroline Polachek in 2023.' },
+    { name: 'Iceland Airwaves', flag: '🇮🇸', years: [2013, 2014], note: 'The biggest festival in Iceland. I\'ve visited my best pal from university lots of times, and often we go to Airwaves together.' },
+    { name: 'Left Of The Dial', flag: '🇳🇱', years: [2025], note: 'A new band festival in Rotterdam that asked me to DJ in 2025. Hopefully I\'ll be back with the band in 2027.' },
+    { name: 'Watching Trees', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', years: [2026], note: 'Run by Glasgow night Optimo and London crew Ransom Note, in Bath. Basically 400 people in a field making new best friends. Highly recommend. It was amazing this year.' },
+    { name: 'C2C', flag: '🇮🇹', years: [2024], note: 'I can\'t do a holiday without music, so I went to Turin for C2C (Club To Club), then Genoa and Rome, on a lovely week-long trip. Would return.' },
+    { name: 'Rally', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', years: [2025], note: 'A day fest in Southwark Park, London, and a nice trip with London pals.' },
+    { name: 'Forwards', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', years: [2024], note: 'A big end of summer outdoor festival on Clifton Downs in Bristol. I\'ll be back in 2027 for Bicep.' },
+    { name: 'Beacons', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', years: [2014], note: 'A festival near Skipton that ran for a few years. Only my second time ever camping.' },
+    { name: 'Indietracks', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', years: [2014], note: 'My first ever festival away. We had a Spook School vs Martha football match, and that game is what got me into football when I got back.' },
+    { name: 'Pitchfork Paris', flag: '🇫🇷', years: [2013], note: 'I went with the same friends I DJ with. Another great time.' }
+  ];
+  var festPics = {
+    'Primavera Sound': { src: 'img/primavera.jpg', cap: 'Primavera 2017', alt: 'Four friends laughing together at Primavera Sound in 2017' },
+    'Kelburn': { src: 'img/kelburn.jpg', cap: 'Pals at Kelburn', alt: 'Three friends smiling in the rain at Kelburn' },
+    'Green Man': { src: 'img/greenman.jpg', cap: 'Green Man 2026, in a Raith Rovers shirt', alt: 'Blowing bubbles at Green Man 2026 in a Raith Rovers shirt' },
+    'Simple Things': { src: 'img/simplethings.jpg', cap: 'Simple Things, Bristol Beacon', alt: 'Packed foyer with a band playing at the bottom at Simple Things', pos: '55% 80%' },
+    'Howlin\' Fling': { src: 'img/howlinfling.jpg', cap: 'Both Hands at Howlin\' Fling', alt: 'Both Hands on stage at Howlin\' Fling on the Isle Of Eigg', pos: '60% 30%' },
+    'T in the Park': { src: 'img/tinthepark.jpg', cap: 'T in the Park', alt: 'Aerial view of the T in the Park main stage and crowd', pos: '50% 55%' },
+    'End Of The Road': { src: 'img/endoftheroad.jpg', cap: 'End Of The Road, after dark', alt: 'Aerial night view of End Of The Road festival lit up', pos: '60% 70%' },
+    'Saccade': { src: 'img/saccade.jpg', cap: 'Strange Brew, Bristol', alt: 'Strange Brew venue front in Bristol', pos: '60% 50%' },
+    'Wide Awake': { src: 'img/wideawake.jpg', cap: 'Wide Awake', alt: 'Crowd with hands up in front of the Wide Awake stage', pos: '50% 60%' },
+    'Doune The Rabbit Hole': { src: 'img/doune.jpg', cap: 'Doune The Rabbit Hole', alt: 'Aerial view of Doune The Rabbit Hole festival site', pos: '50% 60%' },
+    'Watching Trees': { src: 'img/watchingtrees.jpg', cap: 'Watching Trees', alt: 'Big happy crowd in the trees at Watching Trees', pos: '50% 50%' },
+    'Iceland Airwaves': { src: 'img/iceland.jpg', cap: 'Iceland Airwaves', alt: 'Crowd at Iceland Airwaves with Fuck Yeah Iceland balloon letters', pos: '30% 50%' },
+    'Left Of The Dial': { src: 'img/lotd.jpg', cap: 'Left Of The Dial, on a boat', alt: 'People on a boat in Rotterdam at Left Of The Dial', pos: '50% 40%' },
+    'Rally': { src: 'img/rally.jpg', cap: 'Rally, Southwark Park', alt: 'Crowd and stage at Rally festival', pos: '50% 60%' },
+    'C2C': { src: 'img/c2c.jpg', cap: 'C2C, Turin', alt: 'Red-lit stage in a big hall at C2C Turin', pos: '50% 50%' },
+    'Forwards': { src: 'img/forwards.jpg', cap: 'Forwards, Clifton Downs', alt: 'Huge crowd at Forwards festival in Bristol', pos: '50% 55%' },
+    'Beacons': { src: 'img/beacons.jpg', cap: 'Beacons', alt: 'People sitting on the grass in front of the Beacons sign', pos: '50% 50%' },
+    'Indietracks': { src: 'img/indietracks.jpg', cap: 'Indietracks', alt: 'Band on stage under the Indietracks banner', pos: '50% 40%' },
+    'Pitchfork Paris': { src: 'img/pitchfork.jpg', cap: 'Pitchfork Paris', alt: 'Silhouetted band in warm stage lights at Pitchfork Paris', pos: '45% 50%' }
+  };
+  fests.forEach(function (f, i) { f.order = i; if (festPics[f.name]) f.pic = festPics[f.name]; });
+  fests.sort(function (a, b) {
+    return (b.years.length - a.years.length) || (b.years[0] - a.years[0]) || (a.order - b.order);
+  });
+  var totalFest = fests.reduce(function (a, f) { return a + f.years.length; }, 0);
+  document.getElementById('festTotal').textContent = fests.length + ' festivals, ' + totalFest + ' times.';
+  var festEl = document.getElementById('fest');
+  var capEl = document.getElementById('festCaption');
+  var rows = [];
+
+  festEl.appendChild(document.createElement('span'));
+  years.forEach(function (yr) {
+    var s = document.createElement('span');
+    s.className = 'yr';
+    s.textContent = "'" + String(yr).slice(2);
+    festEl.appendChild(s);
+  });
+  fests.forEach(function (f, idx) {
+    var nameBtn = document.createElement('button');
+    nameBtn.className = 'name';
+    nameBtn.textContent = f.flag + ' ' + f.name;
+    festEl.appendChild(nameBtn);
+    var cells = [nameBtn];
+    years.forEach(function (yr) {
+      var c = document.createElement('span');
+      c.className = 'cell' + (f.years.indexOf(yr) !== -1 ? ' on' : '');
+      c.setAttribute('title', f.name + ' ' + yr);
+      festEl.appendChild(c);
+      cells.push(c);
+    });
+    rows.push(cells);
+    nameBtn.addEventListener('click', function () { selectRow(idx); });
+  });
+  function selectRow(idx) {
+    rows.forEach(function (cells, r) {
+      cells.forEach(function (c) { c.classList.toggle('row-active', r === idx); });
+    });
+    var f = fests[idx];
+    capEl.innerHTML = '';
+    var s = document.createElement('strong');
+    s.textContent = f.flag + ' ' + f.name + ': ' + f.years.length + (f.years.length === 1 ? ' time' : ' times');
+    var p = document.createElement('p');
+    p.textContent = f.note;
+    var box = document.createElement('div');
+    box.className = 'fest-text';
+    box.appendChild(s);
+    box.appendChild(p);
+    capEl.appendChild(box);
+    if (f.pic) {
+      var fig = document.createElement('figure');
+      fig.className = 'fest-fig';
+      var im = document.createElement('img');
+      im.src = f.pic.src;
+      im.alt = f.pic.alt;
+      if (f.pic.pos) im.style.objectPosition = f.pic.pos;
+      var cap = document.createElement('figcaption');
+      cap.textContent = f.pic.cap;
+      fig.appendChild(im);
+      fig.appendChild(cap);
+      capEl.appendChild(fig);
+    }
+  }
+  selectRow(0);
+
+  /* ---------- 9: 10k count-up ---------- */
+  var timeEl = document.getElementById('time');
+  function fmt(sec) { var m = Math.floor(sec / 60), s = sec % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+  function countUp() {
+    var end = 58 * 60 + 56;
+    if (reduced) { timeEl.textContent = fmt(end); return; }
+    var start = null, dur = 1400;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      timeEl.textContent = fmt(Math.round(end * e));
+      if (p < 1) requestAnimationFrame(step); else timeEl.textContent = fmt(end);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- 10: Ellis ---------- */
+  var ellisPics = {
+    sleep: { src: 'img/ellis-sleep.jpg', pos: '50% 80%', cap: 'Ellis, asleep on the windowsill.', alt: 'Ellis the cat asleep on a sunny windowsill' },
+    purr: { src: 'img/ellis-purr.jpg', pos: '50% 55%', cap: 'Ellis, very relaxed.', alt: 'Ellis the cat stretched out on a red rug, eyes closed' },
+    belly: { src: 'img/ellis-belly.jpg', pos: '50% 50%', cap: 'Belly up. This is a trap.', alt: 'Ellis the cat on his back on a red rug' },
+    vinyl: { src: 'img/vinyl-ellis.jpg', pos: '50% 36%', cap: 'Ellis, inspecting the Both Hands vinyl.', alt: 'Ellis the cat sniffing the Both Hands vinyl' },
+    stare: { src: 'img/ellis-stare.jpg', pos: '50% 52%', cap: 'The look right before the bite.', alt: 'Ellis the cat staring up at the camera' }
+  };
+  var ellisStates = [
+    { t: 'Status: purring.', w: 20 },
+    { t: 'Status: still purring.', w: 40 },
+    { t: 'Status: suspicious.', w: 65 },
+    { t: 'Status: grumpy.', w: 85 },
+    { t: 'Status: you have been bitten.', w: 100 }
+  ];
+  var ellisOrder = ['sleep', 'purr', 'belly', 'vinyl', 'stare'];
+  var ellisIdx = 0;
+  var petCount = 0;
+  var petBtn = document.getElementById('pet');
+  var meterFill = document.getElementById('meterFill');
+  var ellisState = document.getElementById('ellisState');
+  var ellisPic = document.getElementById('ellisPic');
+  var ellisCap = document.getElementById('ellisCap');
+  Object.keys(ellisPics).forEach(function (k) { new Image().src = ellisPics[k].src; });
+  function showEllis(k) {
+    var p = ellisPics[k];
+    ellisPic.style.opacity = '0';
+    setTimeout(function () {
+      ellisPic.src = p.src;
+      ellisPic.alt = p.alt;
+      ellisPic.style.objectPosition = p.pos;
+      ellisCap.textContent = p.cap;
+      ellisPic.style.opacity = '1';
+    }, 150);
+  }
+  petBtn.addEventListener('click', function () {
+    if (petCount >= ellisStates.length) {
+      /* bar was full: move on to the next photo and start the bar again */
+      ellisIdx = (ellisIdx + 1) % ellisOrder.length;
+      petCount = 0;
+      meterFill.style.width = '0';
+      ellisState.textContent = 'Status: calm. For now.';
+      petBtn.textContent = 'Pet Ellis';
+      showEllis(ellisOrder[ellisIdx]);
+      return;
+    }
+    var st = ellisStates[petCount];
+    meterFill.style.width = st.w + '%';
+    ellisState.textContent = st.t;
+    petCount++;
+    if (petCount >= ellisStates.length) petBtn.textContent = 'Next Ellis';
+  });
+
+  /* ---------- 11: reveal ---------- */
+  var revealBtn = document.getElementById('reveal');
+  var revealBox = document.getElementById('revealBox');
+  revealBtn.addEventListener('click', function () {
+    var open = revealBox.hidden;
+    revealBox.hidden = !open;
+    revealBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    revealBtn.textContent = open ? 'Hide' : 'Why?';
+  });
+
+  /* ---------- start ---------- */
+  var m = /^#slide-(\d+)$/.exec(location.hash);
+  var startIdx = m ? Math.max(0, Math.min(total - 1, parseInt(m[1], 10) - 1)) : 0;
+  if (startIdx > 0) deck.scrollTo({ left: slides[startIdx].offsetLeft, behavior: 'auto' });
+  onChange(startIdx);
+  deck.setAttribute('tabindex', '-1');
+  deck.focus({ preventScroll: true });
+})();
+</script>
+
+</body>
+</html>
