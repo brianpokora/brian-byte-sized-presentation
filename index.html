@@ -285,9 +285,9 @@ a.btn { display: inline-block; text-decoration: none; }
 
 /* ---------- 8 festivals ---------- */
 .fest-scroll { overflow-x: auto; padding-bottom: .4rem; }
-.fest { min-width: 860px; display: grid; grid-template-columns: minmax(8.5rem, 13rem) repeat(23, minmax(0, 1fr)); gap: 3px; align-items: center; }
+.fest { min-width: 860px; display: grid; grid-template-columns: max-content repeat(23, minmax(0, 1fr)); gap: 3px; align-items: center; }
 .fest .yr { font-family: var(--font-mono); font-size: .75rem; text-align: center; color: var(--s-mute); }
-.fest .name { text-align: left; background: none; border: 0; padding: .1rem .2rem; cursor: pointer; font-family: var(--font-body); font-weight: 700; font-size: clamp(.8rem, 1.1vw, 1rem); line-height: 1.15; color: var(--s-fg); }
+.fest .name { white-space: nowrap; padding-right: .6rem; text-align: left; background: none; border: 0; padding: .1rem .2rem; cursor: pointer; font-family: var(--font-body); font-weight: 700; font-size: clamp(.8rem, 1.1vw, 1rem); line-height: 1.15; color: var(--s-fg); }
 .fest .name:hover { text-decoration: underline; }
 .fest .cell { height: clamp(.75rem, 2vh, 1.4rem); background: var(--s-line); border-radius: 999px; }
 .fest .cell.on { background: var(--s-fg); }
